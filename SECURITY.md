@@ -7,6 +7,7 @@ version of this package, matching the currently supported Umbraco versions.
 
 | Version | Supported          |
 | ------- | ------------------ |
+| v19.*   | :white_check_mark: |
 | v18.*   | :white_check_mark: |
 | v17.*   | :white_check_mark: |
 | Older   | :x:                |

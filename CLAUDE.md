@@ -11,7 +11,7 @@ Two halves: the C# package (`src/Umbraco.Community.LinkedPages`), and a backoffi
 (TypeScript, Lit, Vite) under `src/Umbraco.Community.LinkedPages/Client`.
 
 `src/Our.Umbraco.LinkedPages` is a legacy project targeting Umbraco v8/v9 (net6.0). It ships
-its own package (`Our.Umbraco.LinkedPages`) and is not part of the v18 CI pipeline.
+its own package (`Our.Umbraco.LinkedPages`) and is not part of the CI pipeline.
 
 ## Commands
 
@@ -36,8 +36,8 @@ There are no automated tests. Verification is: dotnet build clean, `tsc` (run as
 
 ## Repository shape
 
-**Branches are per Umbraco major** - `v18/main` is the default branch and the current
-release line. Workflow filters use `[ "main", "*/main" ]` and GitVersion uses
+**Branches are per Umbraco major** - `v19/main` is the Umbraco 19 (net11.0) line and `v18/main`
+the current release line. Workflow filters use `[ "main", "*/main" ]` and GitVersion uses
 `^(v[0-9]+\/)?main$`, so both forms work and the next major needs no CI change.
 
 **Build and pack the project, never a solution.** `.gitignore` excludes `src/LinkedPages.Site`
@@ -56,7 +56,7 @@ including the legacy v8/v9 package and the local test site - `NuGetAuditMode` an
 
 ## Things that will catch you out
 
-**Two packages, two audiences.** `Umbraco.Community.LinkedPages` (v18, this branch) and
+**Two packages, two audiences.** `Umbraco.Community.LinkedPages` (v19, this branch) and
 `Our.Umbraco.LinkedPages` (legacy v8/v9) are separate NuGet packages with separate ids -
 don't conflate their versioning or changelog entries.
 
