@@ -13,7 +13,7 @@ permissions:
 #   copy of this file.
 # - On demand: Actions > Run workflow, on any branch.
 
-# NOTE: this repo releases from "v18/main" - a branch per Umbraco major, matching the
+# NOTE: this repo releases from "v19/main" - a branch per Umbraco major, matching the
 # rest of Jumoo. Plain "main" is kept in the filter so a re-created main, or a branch
 # that hasn't been moved over yet, still builds.
 on:

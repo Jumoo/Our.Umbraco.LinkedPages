@@ -27,7 +27,7 @@ why it would be useful, and any alternative solutions you've considered.
 
 ## Pull Requests
 
-1. Fork the repository and create your branch from `v18/main` (or the
+1. Fork the repository and create your branch from `v19/main` (or the
    relevant version branch).
 2. Make your changes, following the existing code style.
 3. Ensure the solution builds successfully (`dotnet build`).
