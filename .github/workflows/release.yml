@@ -127,30 +127,48 @@ jobs:
           /p:version=${{ steps.version.outputs.version }}
           -p:ContinuousIntegrationBuild=true
 
-      # CRA (Annex I part II): a machine-readable SBOM for what this release ships, in
-      # CycloneDX JSON. It goes into out_folder so the artifact upload below keeps it,
-      # and the sbom job attaches it to the GitHub release.
-      # NuGet: the package project's restore graph, transitive packages included.
-      - name: generate NuGet SBOM
+      # CRA (Annex I part II): a CycloneDX SBOM for each package this release ships, plus
+      # one for each backoffice client's runtime npm dependencies (dev dependencies are
+      # build tools and @umbraco-cms/* is external, so neither ships; an empty list is a
+      # valid answer). They go into out_folder so the artifact upload keeps them, and are
+      # attached to the GitHub release. Package ids come from the .nupkg file names, so
+      # this step needs no list of projects and is the same in every repo.
+      - name: generate SBOMs
+        shell: bash
         run: |
-          dotnet tool install --global CycloneDX --version 6.3.2
-          name=$(basename "${{ env.package_project }}" .csproj)
-          version="${{ steps.version.outputs.version }}"
-          dotnet CycloneDX "${{ env.package_project }}" \
-            --recursive --disable-package-restore \
-            --set-type Library --set-name "$name" --set-version "$version" \
-            --output-format Json --output ${{ env.out_folder }} \
-            --filename "$name.$version.nuget.cdx.json"
-
-      # npm: only runtime dependencies. Dev dependencies are build tools, and
-      # @umbraco-cms/* is external to the bundle, so neither ships. An empty
-      # component list is a valid answer.
-      - name: generate npm SBOM
-        working-directory: ${{ env.client_folder }}
-        run: |
-          name=$(basename "${{ env.package_project }}" .csproj)
-          npx --yes @cyclonedx/cyclonedx-npm@7.0.1 --omit dev --output-format JSON \
-            --output-file "$GITHUB_WORKSPACE/${{ env.out_folder }}$name.${{ steps.version.outputs.version }}.npm.cdx.json"
+          set -euo pipefail
+          out="${{ env.out_folder }}"
+          dotnet tool install --global CycloneDX --version 6.3.2 > /dev/null
+          projects=$(git ls-files '*.csproj')
+          for pkg in "$out"*.nupkg; do
+            file=$(basename "$pkg" .nupkg)
+            id=$(printf '%s' "$file" | sed -E 's/\.[0-9]+\..*$//')
+            version=${file#"$id".}
+            project=$(printf '%s\n' "$projects" | grep -E "(^|/)${id}\.csproj$" | head -1 || true)
+            if [ -z "$project" ]; then
+              for p in $projects; do
+                if [ "$(dotnet msbuild "$p" -getProperty:PackageId 2> /dev/null | tr -d '\r')" = "$id" ]; then
+                  project=$p
+                  break
+                fi
+              done
+            fi
+            if [ -z "$project" ]; then
+              echo "::error::no project in the repo builds package $id"
+              exit 1
+            fi
+            echo "$id $version <- $project"
+            dotnet CycloneDX "$project" --recursive --disable-package-restore \
+              --set-type Library --set-name "$id" --set-version "$version" \
+              --output-format Json --output "$out" --filename "$id.$version.nuget.cdx.json"
+          done
+          for lock in $(git ls-files '*package-lock.json'); do
+            dir=$(dirname "$lock")
+            [ -d "$dir/node_modules" ] || continue
+            echo "npm <- $dir"
+            (cd "$dir" && npx --yes @cyclonedx/cyclonedx-npm@7.0.1 --omit dev --output-format JSON \
+              --output-file "$GITHUB_WORKSPACE/$out$(basename "$dir").npm.cdx.json")
+          done
 
       # keep a copy regardless of what happens on the push
       - name: upload package as build artifact
