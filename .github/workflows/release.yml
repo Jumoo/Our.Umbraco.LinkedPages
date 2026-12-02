@@ -127,6 +127,31 @@ jobs:
           /p:version=${{ steps.version.outputs.version }}
           -p:ContinuousIntegrationBuild=true
 
+      # CRA (Annex I part II): a machine-readable SBOM for what this release ships, in
+      # CycloneDX JSON. It goes into out_folder so the artifact upload below keeps it,
+      # and the sbom job attaches it to the GitHub release.
+      # NuGet: the package project's restore graph, transitive packages included.
+      - name: generate NuGet SBOM
+        run: |
+          dotnet tool install --global CycloneDX --version 6.3.2
+          name=$(basename "${{ env.package_project }}" .csproj)
+          version="${{ steps.version.outputs.version }}"
+          dotnet CycloneDX "${{ env.package_project }}" \
+            --recursive --disable-package-restore \
+            --set-type Library --set-name "$name" --set-version "$version" \
+            --output-format Json --output ${{ env.out_folder }} \
+            --filename "$name.$version.nuget.cdx.json"
+
+      # npm: only runtime dependencies. Dev dependencies are build tools, and
+      # @umbraco-cms/* is external to the bundle, so neither ships. An empty
+      # component list is a valid answer.
+      - name: generate npm SBOM
+        working-directory: ${{ env.client_folder }}
+        run: |
+          name=$(basename "${{ env.package_project }}" .csproj)
+          npx --yes @cyclonedx/cyclonedx-npm@7.0.1 --omit dev --output-format JSON \
+            --output-file "$GITHUB_WORKSPACE/${{ env.out_folder }}$name.${{ steps.version.outputs.version }}.npm.cdx.json"
+
       # keep a copy regardless of what happens on the push
       - name: upload package as build artifact
         uses: actions/upload-artifact@v4
@@ -155,3 +180,33 @@ jobs:
           --api-key "$NUGET_API_KEY"
           --source ${{ env.nuget_source }}
           --skip-duplicate
+
+  # Attaches the SBOMs to the GitHub release for this tag, so they are kept with
+  # the release for the CRA's 10 years. A job of its own so the release job, which
+  # holds the NuGet token, never gets write access to the repo.
+  sbom:
+    needs: release
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: nuget-release-*
+          merge-multiple: true
+          path: sbom
+
+      # /release creates the GitHub release before the tag exists. A tag pushed by
+      # hand has no release yet, so make one rather than lose the SBOM.
+      - name: attach SBOM to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            prerelease=""
+            case "$GITHUB_REF_NAME" in *-*) prerelease="--prerelease" ;; esac
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+              --verify-tag --generate-notes $prerelease
+          fi
+          gh release upload "$GITHUB_REF_NAME" sbom/*.cdx.json --repo "$GITHUB_REPOSITORY" --clobber
