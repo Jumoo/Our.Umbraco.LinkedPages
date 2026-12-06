@@ -19,10 +19,10 @@
 
 
 	<ItemGroup>
-		<PackageReference Include="Umbraco.Cms.Web.Website" Version="[19.0.0-rc2, 20.0.0)" />
-		<PackageReference Include="Umbraco.Cms.Web.Common" Version="[19.0.0-rc2, 20.0.0)" />
-		<PackageReference Include="Umbraco.Cms.Api.Common" Version="[19.0.0-rc2, 20.0.0)" />
-		<PackageReference Include="Umbraco.Cms.Api.Management" Version="[19.0.0-rc2, 20.0.0)" />
+		<PackageReference Include="Umbraco.Cms.Web.Website" Version="[19.0.0-rc3, 20.0.0)" />
+		<PackageReference Include="Umbraco.Cms.Web.Common" Version="[19.0.0-rc3, 20.0.0)" />
+		<PackageReference Include="Umbraco.Cms.Api.Common" Version="[19.0.0-rc3, 20.0.0)" />
+		<PackageReference Include="Umbraco.Cms.Api.Management" Version="[19.0.0-rc3, 20.0.0)" />
 	</ItemGroup>
 
 	<ItemGroup>

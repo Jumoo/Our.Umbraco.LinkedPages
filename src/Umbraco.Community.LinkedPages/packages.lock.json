@@ -4,9 +4,9 @@
     "net11.0": {
       "Umbraco.Cms.Api.Common": {
         "type": "Direct",
-        "requested": "[19.0.0-rc2, 20.0.0)",
-        "resolved": "19.0.0-rc2",
-        "contentHash": "/M9jhWqKoTvMdhoDM7RSM7hykXOhYDXtVeAvAzAfV8Pxkm9tlq6bWTXDZ75txtkfctZtNbPo19wxoeAQYaex2A==",
+        "requested": "[19.0.0-rc3, 20.0.0)",
+        "resolved": "19.0.0-rc3",
+        "contentHash": "va6oYYZ9kHrmRytRh+oC8iY0KJ7drrvmqzKDwd8fvYyPA1VKBrkrU1uszYSMqoGXc9J+sVTEXkancllLJ+j8hw==",
         "dependencies": {
           "Asp.Versioning.Mvc": "10.2.1",
           "Asp.Versioning.Mvc.ApiExplorer": "10.2.1",
@@ -38,16 +38,16 @@
           "Serilog.Sinks.Map": "2.0.0",
           "Swashbuckle.AspNetCore.SwaggerUI": "10.3.1",
           "System.Linq.Async": "7.0.1",
-          "Umbraco.Cms.Core": "[19.0.0-rc2, 20.0.0)",
-          "Umbraco.Cms.Web.Common": "[19.0.0-rc2, 20.0.0)",
+          "Umbraco.Cms.Core": "[19.0.0-rc3, 20.0.0)",
+          "Umbraco.Cms.Web.Common": "[19.0.0-rc3, 20.0.0)",
           "ncrontab": "3.4.0"
         }
       },
       "Umbraco.Cms.Api.Management": {
         "type": "Direct",
-        "requested": "[19.0.0-rc2, 20.0.0)",
-        "resolved": "19.0.0-rc2",
-        "contentHash": "UDL+UxK4rfVex041Wb6UIC2Z6bTPZ1jA8O0hpt2oUXY+ljgYLpQu13tCCR+Jbxfiref0ceTixwE6baCRQMaMzQ==",
+        "requested": "[19.0.0-rc3, 20.0.0)",
+        "resolved": "19.0.0-rc3",
+        "contentHash": "NdAdquMD5iPYw90SLLL89pPlF/vJr42NqzJ9l7k5TkiX4mupqlgYAAfFDLO2PEz78lOin4S65W2xUILhwxUTNQ==",
         "dependencies": {
           "Asp.Versioning.Mvc": "10.2.1",
           "Asp.Versioning.Mvc.ApiExplorer": "10.2.1",
@@ -91,17 +91,17 @@
           "System.Linq.Async": "7.0.1",
           "System.Security.Cryptography.Pkcs": "11.0.0",
           "System.Security.Cryptography.Xml": "11.0.0",
-          "Umbraco.Cms.Api.Common": "[19.0.0-rc2, 20.0.0)",
-          "Umbraco.Cms.Infrastructure": "[19.0.0-rc2, 20.0.0)",
-          "Umbraco.Cms.PublishedCache.HybridCache": "[19.0.0-rc2, 20.0.0)",
+          "Umbraco.Cms.Api.Common": "[19.0.0-rc3, 20.0.0)",
+          "Umbraco.Cms.Infrastructure": "[19.0.0-rc3, 20.0.0)",
+          "Umbraco.Cms.PublishedCache.HybridCache": "[19.0.0-rc3, 20.0.0)",
           "ncrontab": "3.4.0"
         }
       },
       "Umbraco.Cms.Web.Common": {
         "type": "Direct",
-        "requested": "[19.0.0-rc2, 20.0.0)",
-        "resolved": "19.0.0-rc2",
-        "contentHash": "TtovELc51fbXTxEKF9Cg6X1+twj0GY7wdH4SnUPpnHNyQa2oV1ML5SHAYL8xUpoKcPWe2YhNDeXfhFSoHMpuow==",
+        "requested": "[19.0.0-rc3, 20.0.0)",
+        "resolved": "19.0.0-rc3",
+        "contentHash": "8+sxPtNYf/C38LUo/4Wq4NtVHg+Kdpz7ZhqT3/HG8R7kwsV8ofVhWE0wfeM1cbsoxUJdC8Kz4YqjZVELVitagg==",
         "dependencies": {
           "Asp.Versioning.Mvc": "10.2.1",
           "Asp.Versioning.Mvc.ApiExplorer": "10.2.1",
@@ -130,15 +130,15 @@
           "Serilog.Sinks.File": "7.0.0",
           "Serilog.Sinks.Map": "2.0.0",
           "System.Linq.Async": "7.0.1",
-          "Umbraco.Cms.PublishedCache.HybridCache": "[19.0.0-rc2, 20.0.0)",
+          "Umbraco.Cms.PublishedCache.HybridCache": "[19.0.0-rc3, 20.0.0)",
           "ncrontab": "3.4.0"
         }
       },
       "Umbraco.Cms.Web.Website": {
         "type": "Direct",
-        "requested": "[19.0.0-rc2, 20.0.0)",
-        "resolved": "19.0.0-rc2",
-        "contentHash": "ydUaePs9T1m6JcLzMbh96smqIOEIIyZehycdpW1LF/rcdxoVCFCOg2Bd+Omuj7XzxIy6apmzNOrGLNNJWTC42g==",
+        "requested": "[19.0.0-rc3, 20.0.0)",
+        "resolved": "19.0.0-rc3",
+        "contentHash": "6F7+QXNmIN6z56vH6VLcj3mSVXRVxWzT477XE4PiJDjxOwKhniXzBkfAHhE21zVVKBzVH7HOtImHmxbyc9Zj6A==",
         "dependencies": {
           "Asp.Versioning.Mvc": "10.2.1",
           "Asp.Versioning.Mvc.ApiExplorer": "10.2.1",
@@ -178,7 +178,7 @@
           "Serilog.Sinks.Map": "2.0.0",
           "System.Linq.Async": "7.0.1",
           "System.Security.Cryptography.Pkcs": "11.0.0",
-          "Umbraco.Cms.Web.Common": "[19.0.0-rc2, 20.0.0)",
+          "Umbraco.Cms.Web.Common": "[19.0.0-rc3, 20.0.0)",
           "ncrontab": "3.4.0"
         }
       },
@@ -1167,8 +1167,8 @@
       },
       "Umbraco.Cms.Core": {
         "type": "Transitive",
-        "resolved": "19.0.0-rc2",
-        "contentHash": "HR4pK5kTizfSzgE08EGgxG9uVzQ8njNeKw/WcaCsekb/qBxEGlgBSi8+UY3BqADLBwFzHpBvPH7BR5hteeXc+Q==",
+        "resolved": "19.0.0-rc3",
+        "contentHash": "+CdWkgo00vr46RvupJM70Mt5bwtNjutjEurbXsPANn8iVtacVSprygQN07XDWRRayZPPSbpUMv/xbhz3jApzIQ==",
         "dependencies": {
           "Microsoft.Extensions.Caching.Memory": "11.0.0",
           "Microsoft.Extensions.DependencyInjection": "11.0.0",
@@ -1182,8 +1182,8 @@
       },
       "Umbraco.Cms.Infrastructure": {
         "type": "Transitive",
-        "resolved": "19.0.0-rc2",
-        "contentHash": "5p59XZrMV9WapUMsu9Emwl1QrWQFWEVEyE4r2elNklY67Q2OJYCSUciHJMTukiIa57RZJ5wdbpSNt6edJytLsw==",
+        "resolved": "19.0.0-rc3",
+        "contentHash": "uOwXlzxxdWfQNTO9o7E/ZhArf52LGDa9shhdBWcVuGWkLydAAE9n4z2H8RZdpkGHJsfs8AGO3DS67Ww4wGpXQQ==",
         "dependencies": {
           "HtmlAgilityPack": "1.13.1",
           "MailKit": "4.18.2",
@@ -1215,14 +1215,14 @@
           "Serilog.Sinks.Map": "2.0.0",
           "System.Linq.Async": "7.0.1",
           "System.Security.Cryptography.Pkcs": "11.0.0",
-          "Umbraco.Cms.Core": "[19.0.0-rc2, 20.0.0)",
+          "Umbraco.Cms.Core": "[19.0.0-rc3, 20.0.0)",
           "ncrontab": "3.4.0"
         }
       },
       "Umbraco.Cms.PublishedCache.HybridCache": {
         "type": "Transitive",
-        "resolved": "19.0.0-rc2",
-        "contentHash": "nJSzzh4ArW0YElcQdLK5gE/Y8LNZ5v/ywLAt063vpMtcBCmea3hGPtmiBBI1E17wKikdE/aTVy+YrV8Kp/f+zQ==",
+        "resolved": "19.0.0-rc3",
+        "contentHash": "cEI5BUMLwWMwvXWn4VDJkwMOtNasVylflIt7iFwQMW6qPp8786apqyczW8AsvjDNJCiPeGGEytqCMjPoQaTZzg==",
         "dependencies": {
           "HtmlAgilityPack": "1.13.1",
           "K4os.Compression.LZ4": "1.3.8",
@@ -1257,8 +1257,8 @@
           "Serilog.Sinks.Map": "2.0.0",
           "System.Linq.Async": "7.0.1",
           "System.Security.Cryptography.Pkcs": "11.0.0",
-          "Umbraco.Cms.Core": "[19.0.0-rc2, 20.0.0)",
-          "Umbraco.Cms.Infrastructure": "[19.0.0-rc2, 20.0.0)",
+          "Umbraco.Cms.Core": "[19.0.0-rc3, 20.0.0)",
+          "Umbraco.Cms.Infrastructure": "[19.0.0-rc3, 20.0.0)",
           "ncrontab": "3.4.0"
         }
       }
