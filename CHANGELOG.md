@@ -7,14 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [19.0.0-rc1] - 2026-12-01
+## [19.0.0] - 2026-12-10
 
-First build for Umbraco 19, a release candidate against Umbraco 19.0.0-rc2.
+First stable release for Umbraco 19. Includes everything in 18.0.7. Use the 18.x releases on
+Umbraco 18.
 
 ### Changed
 
-- Targets .NET 11 and Umbraco 19.0.0-rc2, and the backoffice client is built against
-  `@umbraco-cms/backoffice` 19.0.0-rc2. Use the 18.x releases on Umbraco 18.
+- Targets .NET 11 and Umbraco 19.0.0, with Umbraco package references pinned to
+  `[19.0.0, 20.0.0)`.
+- The backoffice client is built against `@umbraco-cms/backoffice` 19.0.0.
 
 ## [18.0.7] - 2026-11-09
 
