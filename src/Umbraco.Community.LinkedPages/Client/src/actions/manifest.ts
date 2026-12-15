@@ -11,7 +11,7 @@ const manifest: UmbExtensionManifest[] = [
     forEntityTypes: [UMB_DOCUMENT_ENTITY_TYPE],
     meta: {
       icon: "icon-add",
-      label: "Linked Pages",
+      label: "#linkedPages_title",
     },
   },
   // {

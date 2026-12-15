@@ -51,7 +51,7 @@ export class LinkedItemView extends UmbLitElement {
               this.showRemove,
               () =>
                 html`<uui-button
-                  label="Remove"
+                  .label=${this.localize.term("general_remove")}
                   color="danger"
                   look="primary"
                   @click=${this.#onRemove}
