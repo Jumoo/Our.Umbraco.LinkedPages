@@ -111,12 +111,15 @@ export class LinkedPagesDialogElement
 
   render() {
     return html`
-      <umb-body-layout headline="Linked Pages">
+      <umb-body-layout headline=${this.localize.term("linkedPages_title")}>
         <div>
           <div class="layout">
             ${when(
               this.relationCount == 0,
-              () => html`This content has no relations.`,
+              () =>
+                html`<umb-localize
+                  key="linkedPages_noRelations"
+                ></umb-localize>`,
             )}${this.renderRelationCount()}${this.renderParents()}
             ${this.renderLinks()}${this.renderAdd()}${this.renderIgnored()}
           </div>
@@ -138,14 +141,14 @@ export class LinkedPagesDialogElement
       this.relationCount > 0,
       () =>
         html`<div>
-          The current page <strong>${this._documentName}</strong> is linked to
-          the following
-          <span
-            >${when(
-              this.relationCount > 1,
-              () => html`${this.relationCount} pages`,
-            )}${when(this.relationCount == 1, () => html`page`)}</span
-          >
+          <umb-localize
+            key=${
+              this.relationCount > 1
+                ? "linkedPages_linkedToMany"
+                : "linkedPages_linkedToOne"
+            }
+            .args=${[this._documentName, this.relationCount]}
+          ></umb-localize>
         </div>`,
     )}`;
   }
@@ -158,9 +161,15 @@ export class LinkedPagesDialogElement
     if (this.parents?.length)
       return html` <div class="links">
         <div class="title">
-          <h5>Parent Links</h5>
+          <h5>
+            <umb-localize key="linkedPages_parentLinks"></umb-localize>
+          </h5>
           <p>
-            <em>You can only remove parent links from the parent node</em>
+            <em
+              ><umb-localize
+                key="linkedPages_parentLinksDescription"
+              ></umb-localize
+            ></em>
           </p>
         </div>
 
@@ -178,7 +187,9 @@ export class LinkedPagesDialogElement
 
     if (this.childlinks?.length)
       return html` <div class="links">
-        <div class="title"><h5>Linked Pages</h5></div>
+        <div class="title">
+          <h5><umb-localize key="linkedPages_title"></umb-localize></h5>
+        </div>
 
         ${items}
       </div>`;
@@ -217,11 +228,15 @@ export class LinkedPagesDialogElement
         ignoreCount > 0,
         () =>
           html`<em
-            >Not showing relations of
-            ${when(ignoreCount > 1, () => html`types`)}
-            ${when(ignoreCount == 1, () => html`type`)}
-            <strong>${this.ignoredTypes?.join(", ")}</strong></em
-          >`,
+            ><umb-localize
+              key=${
+                ignoreCount > 1
+                  ? "linkedPages_ignoredTypes"
+                  : "linkedPages_ignoredType"
+              }
+              .args=${[this.ignoredTypes?.join(", ")]}
+            ></umb-localize
+          ></em>`,
       )}
     </div>`;
   }

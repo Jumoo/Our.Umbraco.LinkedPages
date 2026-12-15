@@ -2,6 +2,7 @@ import { manifests as entrypoints } from "./entrypoints/manifest.js";
 import { manifests as actions } from "./actions/manifest.js";
 import { manifests as modals } from "./modals/manifest.js";
 import { manifests as contexts } from "./contexts/manifest.ts";
+import { manifests as localizations } from "./lang/manifest.js";
 
 import "./components/index.js";
 
@@ -12,4 +13,5 @@ export const manifests: Array<UmbExtensionManifest> = [
   ...actions,
   ...modals,
   ...contexts,
+  ...localizations,
 ];

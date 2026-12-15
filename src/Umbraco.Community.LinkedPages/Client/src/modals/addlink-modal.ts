@@ -44,7 +44,7 @@ export class AddLinkDialogElement
 
   render() {
     return html`
-      <umb-body-layout headline="Add Link">
+      <umb-body-layout headline=${this.localize.term("linkedPages_addLink")}>
         <uui-box>${this.renderPicker()}</uui-box>
         <div slot="actions">
           <div class="buttons">
@@ -77,7 +77,8 @@ export class AddLinkDialogElement
       selection: [this.selection ?? null],
     };
 
-    return html`<uui-box headline="placeholder select"
+    return html`<uui-box
+      headline=${this.localize.term("linkedPages_selectPage")}
       ><umb-tree
         .alias=${alias}
         .props=${{
